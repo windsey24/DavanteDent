@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DavanteDent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Cabecera con el nombre de la clínica -->
+    <header class="cabecera">
+        <div class="logo">
+            <span class="icono-diente"></span> 
+            <h1>Davante<span>Dent</span></h1>
+        </div>
+        <p class="subtitulo">Panel de Recepción | Control Diario de Citas</p>
+    </header>
+
+    <main class="contenedor-principal">
+        <!-- Sección del formulario para crear o editar citas -->
+        <section class="tarjeta-formulario">
+            <h2 id="titulo-formulario">Nueva Cita</h2>
+            <form id="form-cita" novalidate>
+                <!-- Campo oculto para guardar el ID único al modificar una cita -->
+                <input type="hidden" id="cita-id" value="">
+
+                <!-- Bloque de fecha y hora de la cita -->
+                <fieldset class="tarjeta">
+                    <legend>Fecha y Hora de la Cita</legend>
+                    <div class="fila-inputs">
+                        <div class="campo">
+                            <label for="dia">Día *</label>
+                            <input type="number" id="dia" min="1" max="31" placeholder="DD">
+                            <span class="error-msg" id="error-dia"></span>
+                        </div>
+                        <div class="campo">
+                            <label for="mes">Mes *</label>
+                            <input type="number" id="mes" min="1" max="12" placeholder="MM">
+                            <span class="error-msg" id="error-mes"></span>
+                        </div>
+                        <div class="campo">
+                            <label for="anio">Año *</label>
+                            <input type="number" id="anio" min="2026" max="2030" placeholder="AAAA">
+                            <span class="error-msg" id="error-anio"></span>
+                        </div>
+                        <div class="campo">
+                            <label for="hora">Hora *</label>
+                            <input type="number" id="hora" min="0" max="23" placeholder="HH">
+                            <span class="error-msg" id="error-hora"></span>
+                        </div>
+                        <div class="campo">
+                            <label for="minuto">Minuto *</label>
+                            <input type="number" id="minuto" min="0" max="59" placeholder="MM">
+                            <span class="error-msg" id="error-minuto"></span>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Bloque de datos personales del paciente -->
+                <fieldset class="tarjeta">
+                    <legend>Datos del Paciente</legend>
+                    <div class="fila-inputs">
+                        <div class="campo">
+                            <label for="nombre">Nombre *</label>
+                            <input type="text" id="nombre" placeholder="Ej. Laura">
+                            <span class="error-msg" id="error-nombre"></span>
+                        </div>
+                        <div class="campo">
+                            <label for="apellidos">Apellidos *</label>
+                            <input type="text" id="apellidos" placeholder="Ej. García Pérez">
+                            <span class="error-msg" id="error-apellidos"></span>
+                        </div>
+                        <div class="campo">
+                            <label for="dni">DNI / NIE *</label>
+                            <input type="text" id="dni" placeholder="12345678A">
+                            <span class="error-msg" id="error-dni"></span>
+                        </div>
+                    </div>
+
+                    <div class="fila-inputs">
+                        <div class="campo">
+                            <label for="telefono">Teléfono *</label>
+                            <input type="text" id="telefono" placeholder="600123456">
+                            <span class="error-msg" id="error-telefono"></span>
+                        </div>
+                        <div class="campo">
+                            <label for="fechaNacimiento">Fecha de Nacimiento *</label>
+                            <input type="date" id="fechaNacimiento">
+                            <span class="error-msg" id="error-fechaNacimiento"></span>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Campo libre de observaciones -->
+                <div class="campo">
+                    <label for="observaciones">Observaciones</label>
+                    <textarea id="observaciones" rows="3" placeholder="Motivo de la consulta"></textarea>
+                    <span class="error-msg" id="error-observaciones"></span>
+                </div>
+
+                <!-- Botones de envío y cancelación de edición -->
+                <div class="acciones-form">
+                    <button type="submit" id="btn-guardar" class="btn-primario">Guardar Cita</button>
+                    <button type="button" id="btn-cancelar" class="btn-secundario oculto">Cancelar Edición</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Sección de la tabla donde se muestran las citas almacenadas -->
+        <section class="tarjeta-tabla">
+            <h2>Listado de Citas Programadas</h2>
+            <div class="tabla-responsive">
+                <table id="tabla-citas">
+                    <thead>
+                        <tr>
+                            <th>Orden</th>
+                            <th>Fecha y Hora</th>
+                            <th>DNI</th>
+                            <th>Paciente</th>
+                            <th>Teléfono</th>
+                            <th>F. Nacimiento</th>
+                            <th>Observaciones</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <!-- El contenido de las filas se genera dinámicamente desde app.js -->
+                    <tbody id="cuerpo-tabla"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página con los datos de contacto de la clínica -->
+    <footer class="pie">
+        <p><strong>Clínica Dental DavanteDent</strong> | Av. Federico García Lorca, 12 | Tel: 950 123 654 | recepcion@davantedent.com</p>
+    </footer>
+
+    <!-- Enlace al archivo de lógica JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
